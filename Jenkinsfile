@@ -5,28 +5,28 @@ node {
     }
 
     stage('Create Virtual Environment') {
-        bat 'python -m venv venv'
+        sh 'python3 -m venv venv'
     }
 
     stage('Install Dependencies') {
-        bat 'venv\\Scripts\\pip install -r requirements.txt'
+        sh '. venv/bin/activate && pip install -r requirements.txt'
     }
 
     stage('Run Application') {
-        bat 'venv\\Scripts\\python app.py'
+        sh '. venv/bin/activate && python app.py'
     }
 
     stage('Run Unit Tests') {
-        bat 'venv\\Scripts\\pytest'
+        sh '. venv/bin/activate && pytest'
     }
 
     stage('Code Quality') {
-        bat 'venv\\Scripts\\flake8 .'
+        sh '. venv/bin/activate && flake8 .'
     }
 
     stage('Generate Coverage') {
-        bat 'venv\\Scripts\\coverage run -m pytest'
-        bat 'venv\\Scripts\\coverage xml'
+        sh '. venv/bin/activate && coverage run -m pytest'
+        sh '. venv/bin/activate && coverage xml'
     }
 
     stage('Archive Reports') {
